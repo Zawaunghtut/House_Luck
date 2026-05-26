@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>မဟာဘုတ် · အိုးအိမ်ကံစီရင် ယတြာစနစ်</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /*  မြန်မာအက္ခရာ & responsive base */
+        body {
+            background: linear-gradient(145deg, #ecd9b4 0%, #c7a66b 100%);
+            font-family: 'Segoe UI', 'Padauk', 'Noto Sans Myanmar', 'Myanmar Text', system-ui, -apple-system, sans-serif;
+            padding: 1.5rem;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /*  ကံ့ကော်ရောင် · မြေကြီးသဘာဝ */
+        .fortune-card {
+            max-width: 720px;
+            width: 100%;
+            margin: 0 auto;
+            background: #fffef7;
+            background-image: radial-gradient(circle at 10% 20%, rgba(210, 105, 30, 0.03) 2%, transparent 2.5%);
+            background-size: 28px 28px;
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(139, 69, 19, 0.2);
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        /*  အိုးအိမ်အတွက် ထီးသင်္ကေတ */
+        .header {
+            background: #8b4513;
+            background: linear-gradient(112deg, #6b3a0f 0%, #a0522d 100%);
+            padding: 1.8rem 1.5rem;
+            text-align: center;
+            color: #ffefcf;
+            border-bottom: 5px solid #e4b363;
+        }
+
+        .header h1 {
+            font-size: 1.9rem;
+            letter-spacing: 1px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: 8px;
+            font-weight: 400;
+        }
+
+        /*  form ပိုင်း */
+        .form-section {
+            padding: 2rem 1.8rem 1.5rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.8rem;
+        }
+
+        label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            color: #5a2e0e;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        label i {
+            font-size: 1.2rem;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            font-size: 1rem;
+            font-family: inherit;
+            background: #fffaf2;
+            border: 1.5px solid #e2c7a1;
+            border-radius: 1.2rem;
+            transition: all 0.25s;
+            color: #2d2418;
+            font-weight: 500;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #b5651e;
+            box-shadow: 0 0 0 3px rgba(181, 101, 30, 0.2);
+            background: #ffffff;
+        }
+
+        button {
+            width: 100%;
+            background: #9b4b1a;
+            border: none;
+            padding: 0.9rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+            font-family: inherit;
+            color: #fff6e5;
+            border-radius: 2rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 0.5rem;
+            box-shadow: 0 5px 0 #562a0e;
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #562a0e;
+        }
+
+        /*  ရလဒ် card */
+        .result-container {
+            margin: 0 1.5rem 2rem 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .oracle-box {
+            background: #fef6e8;
+            border-radius: 1.5rem;
+            padding: 1.4rem;
+            border-left: 8px solid #c27e3a;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
+            display: none;
+        }
+
+        .oracle-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #78481a;
+            border-bottom: 2px dotted #e0b57b;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .oracle-text {
+            font-size: 1rem;
+            line-height: 1.55;
+            color: #2c2b26;
+            text-align: justify;
+            white-space: pre-line;
+        }
+
+        /*  ယတြာ (yantra/katha) အထူးအကြံ */
+        .yantra-section {
+            margin-top: 1.5rem;
+            background: #f7e9d7;
+            border-radius: 1.2rem;
+            padding: 1rem 1.2rem;
+            border: 1px solid #dbb067;
+            display: none;
+            backdrop-filter: blur(2px);
+        }
+
+        .yantra-head {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            font-weight: 800;
+            color: #a53f00;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .yantra-body {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #3e2a1a;
+        }
+
+        hr {
+            margin: 12px 0;
+            border-color: #eedcb0;
+        }
+
+        /* responsive adjustments */
+        @media (max-width: 550px) {
+            body {
+                padding: 0.8rem;
+            }
+            .form-section {
+                padding: 1.5rem;
+            }
+            .header h1 {
+                font-size: 1.4rem;
+            }
+            .oracle-title {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .header h1 {
+                font-size: 1.2rem;
+            }
+            button {
+                font-size: 1rem;
+            }
+        }
+
+        .note-symbol {
+            font-size: 0.8rem;
+            color: #af7b45;
+            margin-top: 15px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="fortune-card">
+    <div class="header">
+        <h1>
+            <span>🏠</span> မဟာဘုတ် · အိုးအိမ်ကံဇာတာ
+            <span>🌾</span>
+        </h1>
+        <p>အိုးအိမ်စီရင်ရာ၌ ကံ့ကော်ရောင် · ယတြာများနှင့် ဖြေဆေး</p>
+    </div>
+
+    <div class="form-section">
+        <div class="input-group">
+            <label>📅 မွေးသက္ကရာဇ် (မြန်မာ‌‌သက္ကရာဇ် )</label>
+            <input type="number" id="inputYear" placeholder="ဥပမာ - ၁၃၂၄" value="">
+        </div>
+
+        <div class="input-group">
+            <label>✨ မွေးနေ့ (ဂြိုဟ်နေ့)</label>
+            <select id="weekDaySelect">
+                <option value="1">တနင်္ဂနွေ (အဒိတ္တ) </option>
+                <option value="2">တနင်္လာ (စန္ဒာ) </option>
+                <option value="3">အင်္ဂါ (အဂၤါ) </option>
+                <option value="4">ဗုဒ္ဓဟူး (မွန်းတည့်မတိုင်မီ) </option>
+                <option value="8">ရာဟု (ဗုဒ္ဓဟူး မွန်းလွဲ) </option>
+                <option value="5">ကြာသပတေး (ဂုရု) </option>
+                <option value="6">သောကြာ (သုကြာ) </option>
+                <option value="0">စနေ (သနိ) </option>
+            </select>
+        </div>
+
+        <button id="checkFortuneBtn">🔮 အိုးအိမ်ကံဇာတာ ဖွင့်ဆိုမည်</button>
+        <div class="note-symbol">※ မဟာဘုတ် အကြွင်းဖြင့် အိမ်ရာအခြေအနေ · ကံညံ့လျှင် ယတြာ ထည့်ပေး</div>
+    </div>
+
+    <div class="result-container">
+        <div id="oraclePanel" class="oracle-box">
+            <div class="oracle-title">
+                <span>📜</span> <span id="fortuneTitle"></span>
+            </div>
+            <div id="fortuneDesc" class="oracle-text"></div>
+            <div id="yantraContainer" class="yantra-section">
+                <div class="yantra-head">
+                    <span>🪶 အိုးအိမ်ကံညံ့ပါက · ယတြာနှင့် ပြုပြင်နည်း</span>
+                </div>
+                <div id="yantraText" class="yantra-body"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // DOM elements
+        const yearInput = document.getElementById('inputYear');
+        const daySelect = document.getElementById('weekDaySelect');
+        const resultPanel = document.getElementById('oraclePanel');
+        const fortuneTitleSpan = document.getElementById('fortuneTitle');
+        const fortuneDescSpan = document.getElementById('fortuneDesc');
+        const yantraContainer = document.getElementById('yantraContainer');
+        const yantraTextSpan = document.getElementById('yantraText');
+
+        // ========================  မဟာဘုတ်တွက်နည်း  ========================
+        function convertToMyanmarYear(inputYear) {
+            let year = parseInt(inputYear);
+            if (isNaN(year)) return NaN;
+            // ခရစ်နှစ် 1600 ကျော်လျှင် မြန်မာသက္ကရာဇ်သို့ပြောင်း (ယေဘုယျအားဖြင့် 638 နှုတ်)
+            // သို့သော် ၁၂၀၀ အောက်ဆို မြန်မာနှစ်ဟု ယူဆ
+            if (year > 1500) {
+                return year - 638;
+            }
+            return year;  // မြန်မာသက္ကရာဇ်ဖြစ်လျှင် အတိုင်း
+        }
+
+        // မဟာဘုတ်အကြွင်း (၀ မှ ၆)
+        function getMahaboteRemainder(myanmarYear) {
+            if (isNaN(myanmarYear)) return null;
+            return ((myanmarYear % 7) + 7) % 7;  // modulo positive
+        }
+
+        // ==============  အိုးအိမ်ကံအဓိပ္ပာယ်ဖွင့်ဆိုချက် + ကံညံ့မှု (အကြွင်း 1,5,0) ===========
+        function getHousingFortune(remainder, dayValue) {
+            // default data
+            let title = "";
+            let mainText = "";
+            let isWeakFortune = false;   // ကံညံ့မှု သတ်မှတ်ချက် (ကြွင်း ၁၊၅၊၀)
+            let additionalYantra = "";
+
+            // အခြေခံ မဟာဘုတ်အနက်
+            switch(remainder) {
+                case 1:
+                    isWeakFortune = true;
+                    title = "🔴 (၁)ကြွင်း မဟာဘုတ် - လှည့်လည်သောအိမ်ကံ";
+                    mainText = `(၁)ကြွင်းသော မဟာဘုတ်သမားများ၏ အိုးအိမ်ကံမှာ အလွန်ရွေ့လျားတတ်သည်။ အစိုးရဝန်ထမ်းကဲ့သို့ နေရာပြောင်းရခြင်း၊ အဆောင်နေရခြင်း သို့မဟုတ် အိမ်ငှားရသည်များ များပါသည်။ 
+                    ထူးခြားချက်မှာ အိမ်တွင် အချိန်ကြာကြာနေမိပါက ကျန်းမာရေးကျဆင်းတတ်၍ ပြောင်းရွှေ့ခြင်းက သင့်တော်သည်။ အိမ်ဝယ်လျှင် ကြမ်းခင်း၊ လှေကားပျက်စီးနေသော အိမ်မျိုး မှားဝယ်တတ်သည်။`;
+                    additionalYantra = `✨ ယတြာ / ဖြေဆေး – 
+                    • အိမ်ရှေ့တွင် သစ်သားပြား (သို့) ကြေးဝါပြားဖြင့် "ဥုံ·ဗြဟ္မာယ" ထွင်းထားသော လက္ခဏာ ဆွဲထားပါ။
+                    • နေ့စဉ် မနက်စောစော ဆီမီးညှိပြီး "မဟာပရိတ်တရား" ရွတ်ဆိုပါ။
+                    • အိမ်သစ်ဆောက်လျှင် အုတ်အနည်းငယ်ကို ရှေးဟောင်းဘုရားအုတ် (သို့) အဆောက်အအုံဟောင်းမှ ရောသုံးပါ။
+                    • အိမ်ထဲ၌ အရှေ့မြောက်ထောင့်တွင် "သစ်ကြံပိုး + ဆား + ဆန်" အိုးတစ်လုံး ထားပါ။`;
+                    break;
+
+                case 5:
+                    isWeakFortune = true;
+                    title = "🟡 (၅)ကြွင်း မဟာဘုတ် - အသက်ရင့်မှ အိမ်ကောင်းကံ";
+                    mainText = `(၅)ကြွင်းမဟာဘုတ်ခွင်၌ ငယ်စဉ်က မိသားစုနှင့် ရောနှောနေရတတ်ပြီး အိမ်မြဲမြဲမရှိချေ။ အသက် (၄၅)နှစ်ကျော်မှသာ ကိုယ်ပိုင်အိမ်ကောင်း၊ နန်းတော်နေရသည်အထိ ကံဖွင့်နိုင်သည်။ လှည်းဦးတိုက်အိမ်၊ လမ်းဆုံအိမ်မျိုး၌ နေထိုင်မိတတ်သည်။
+                    အိမ်ထောင်မပြုမီ အိမ်ကောင်းနှင့် နေပါက အိမ်ထောင်ရေးတွင် ပြဿနာများတတ်သည်။`;
+                    additionalYantra = `🪄 အိုးအိမ်ကံမြှင့်ယတြာ –
+                    • အိမ်ဝင်းအတွင်း "သရဖီဆူး" သို့မဟုတ် "နနွင်းခါးပင်များ" စိုက်ပျိုးပါ။
+                    • အသက် ၄၀ အတွင်း ကိုယ်ပိုင်အိမ်ဝယ်ယူပါက မိဘထံ လစဉ်အိမ်ဌားသဖွယ် ထမင်းကျွေး၊ ဆွမ်းကပ်လှူဒါန်းပါ။
+                    • အိမ်ဦးခန်းတွင် ထန်းလက်ဖြင့် ရက်လုပ်ထားသော "ပုဏ္ဏားချည်" ကိုဆွဲထား၍ အပတ်စဉ် ရေမွှေးဖျန်းပါ။
+                    • ကြာသပတေးနေ့တိုင်း ဆန်ဖြူ၊ ဆီး၊ ငှက်ပျောသီးတို့ဖြင့် ဂြိုဟ်နတ်ကိုပူဇော်ပါ။`;
+                    break;
+
+                case 0:
+                    isWeakFortune = true;
+                    title = "⚫ (၀)ကြွင်း မဟာဘုတ် - တောရကျောင်း သဘောအိမ်ကံ";
+                    mainText = `(၀)ကြွင်းသမားများသည် လူစည်ကားရာ မြို့လမ်းမတန်း၌နေလျှင် ရန်ဖြစ်၊ သစ္စာဖောက်ခြင်း၊ စိတ်ဖိစီးခံရတတ်သည်။ ရပ်ကွက်အေးအေး၊ လမ်းသွယ်၊ ဇနပုဒ်ဘက်တွင် နေထိုင်မှ ရတနာသုံးပါးနှင့် ပြည့်စုံသည်။
+                    အိမ်ကြီးအိမ်ကောင်းနှင့် နေရသော်လည်း ကိုယ်တွင်းစိတ်မချမ်းသာ၊ အိမ်ထောင်ဖက်နှင့် အဆင်မပြေတတ်။`;
+                    additionalYantra = `🏵️ မဟာယတြာ – 
+                    • အိမ်၏ အနောက်တောင်ထောင့်တွင် "ရေအိုးစင်" တည်ကာ မနက်တိုင်း ရေသစ်လဲပါ။
+                    • ခြံဝင်းတံခါးကို အနောက်မြောက်ဘက်သို့ အနည်းငယ်ယိုင်ပြီး မှန် (အဝိုင်းသဏ္ဍန်) တစ်ချပ်ချိတ်ဆွဲပါ။
+                    • အိမ်အတွင်းမုခ်ဦးတွင် ရွှေဖြူဆေးဖြင့် "အရဟံ" ရေးပြီး ဆီမီးကပ်လှူပါ။
+                    • အိမ်အနီးရှိ သစ်ပင်ရိပ်တွင် ငှက်စာကျွေးခြင်း၊ ခွေးလေဘွေကို အမိုးအကာလုပ်ပေးခြင်းဖြင့် အိမ်ရာကံတိုးပွား။`;
+                    break;
+
+                default:   // remainder 2,3,4,6  (ကံကောင်းသူများ)
+                    isWeakFortune = false;
+                    title = `🎋 (${remainder})ကြွင်း မဟာဘုတ် - အိုးအိမ်ကံ ထူးကဲကောင်းမွန်`;
+                    mainText = `(၂)၊ (၃)၊ (၄)၊ (၆) ကြွင်းရှင် တို့သည် အိုးအိမ်နှင့် စပ်လျဉ်း၍ ကြီးစွာသော အဆင်ပြေခြင်း၊ နေရာကောင်း၊ အိမ်ကောင်းများနှင့် ကြုံတွေ့ရတတ်သည်။ မိမိကံနှင့်ထိုက်သည့် အိမ်ရာကို များသောအားဖြင့် အလိုအလျောက် ရရှိတတ်ပြီး အိမ်နှင့်ပတ်သက်၍ ပူပန်ရခြင်းနည်းပါးသည်။ ငွေကြေးစုဆောင်း၍ အိမ်ပိုင်ဆိုင်နိုင်ခြေ အလွန်မြင့်မားပါသည်။
+                    သို့သော်လည်း အိမ်ကို အလွန်အကျွံမတွယ်တာရန်၊ ပြုပြင်မွမ်းမံရာတွင် ရေယုန်နဂါးစသည့် သာသနာ့အဆောက်အဦနှင့် မယှဉ်စေရန်သာ သတိပေးအပ်ပါသည်။`;
+                    break;
+            }
+
+            // အကယ်၍ ကံညံ့သူများအတွက် အပိုဆောင်း မွေးနေ့အလိုက် အထူးယတြာ
+            let extraDayNote = "";
+            if (isWeakFortune) {
+                if (dayValue === 1) {  // တနင်္ဂနွေ
+                    extraDayNote = `\n\n📌 သင်သည် တနင်္ဂနွေဖွား + ဤမဟာဘုတ်အကြွင်းဖြစ်နေခြင်းကြောင့် အိမ်တွင်နေသော်လည်း နေမထွက်ရက် ဖြစ်တတ်သည်။ တနင်္ဂနွေနေ့တိုင်း အိမ်ရှေ့၌ ကြာပန်း(၉)ပွင့်နှင့် ဆီမီးထွန်းညှိပါ။`;
+                } 
+                else if (dayValue === 2) {
+                    extraDayNote = `\n\n📌 တနင်္လာဖွား - ရေဒဏ်သဘော၊ အိမ်တွင်း အစိုဓာတ်များခြင်း၊ မှိုတက်ခြင်းများရှိလျှင် ဆား+ထန်းလျက်ရေဖျန်း၍ "ဗုဒ္ဓံ သရဏံ ဂစ္ဆာမိ" ရွတ်ပါ။`;
+                }
+                else if (dayValue === 3 || dayValue === 8) {
+                    extraDayNote = `\n\n📌 အင်္ဂါ / ရာဟုဖွား - အိမ်နီးချင်းရန်များကာကွယ်ရန် အိမ်တံခါးခုံတွင် ကြက်သွန်ဖြူ (၃)လုံး ချိတ်ဆွဲပါ။`;
+                }
+                else if (dayValue === 6) {
+                    extraDayNote = `\n\n📌 သောကြာဖွား - အိမ်ရှေ့တွင် သစ်ခွပန်း (သို့) မုလာလာပင်စိုက်ပြီး သောကြာနေ့တိုင်း နို့ဆွမ်းကပ်ပါ။`;
+                }
+                // ယေဘုယျကံညံ့သူများအတွက် အထွေထွေယတြာထည့်
+                if (additionalYantra) {
+                    yantraTextSpan.innerText = additionalYantra + (extraDayNote ? extraDayNote : "");
+                } else {
+                    yantraTextSpan.innerText = `🪔 အိုးအိမ်ကံမြှင့် အခြေခံပရိတ် - နေ့တိုင်း မနက်(၄)နာရီခွဲတွင် ရေချိုးပြီး "သုတ္တန်ပါဌ်" ရွတ်ဆိုပါ။ အိမ်ထဲတွင် ထန်းရွက်ယပ်တစ်ခု၊ ကြေးဝါလုံးသုံးလုံးထားပါ။` + extraDayNote;
+                }
+            } else {
+                // ကံကောင်းသူများအတွက် ယတြာမလိုအပ်ပေ (optional သိကောင်းစရာ)
+                yantraContainer.style.display = "none";
+            }
+
+            return { title, mainText, isWeakFortune, extraYantraForWeak: additionalYantra, extraDayNote };
+        }
+
+        // အဓိက တွက်ချက်မှု
+        function computeFortune() {
+            let rawYear = yearInput.value.trim();
+            if (rawYear === "") {
+                alert("ကျေးဇူးပြု၍ မွေးသက္ကရာဇ် (မြန်မာနှစ် သို့မဟုတ် ခရစ်နှစ်) ထည့်ပါ။");
+                return;
+            }
+            let yearNum = Number(rawYear);
+            if (isNaN(yearNum) || yearNum <= 0) {
+                alert("တရားဝင် သက္ကရာဇ်တစ်ခု ထည့်သွင်းပါ။ ဥပမာ ၁၃၂၄ သို့ ၁၉၆၃");
+                return;
+            }
+
+            let myanmarYear = convertToMyanmarYear(yearNum);
+            let remainder = getMahaboteRemainder(myanmarYear);
+            if (remainder === null) {
+                alert("သက္ကရာဇ်တန်ဖိုး မှားယွင်းနေပါသည်။");
+                return;
+            }
+
+            let dayValue = parseInt(daySelect.value);
+            let fortune = getHousingFortune(remainder, dayValue);
+            
+            // display result panel
+            resultPanel.style.display = "block";
+            fortuneTitleSpan.innerText = fortune.title;
+            fortuneDescSpan.innerText = fortune.mainText;
+            
+            // ကံညံ့သူများ (အကြွင်း 1,5,0) အတွက် ယတြာ box ပြသမည်
+            if (fortune.isWeakFortune) {
+                yantraContainer.style.display = "block";
+                // yantraText ကိုပြင်ဆင် (အထက်က function ထဲမှာ yantra text သတ်မှတ်ထားပြီးသား)
+                // သို့သော် ထပ်တိုးမွေးနေ့ဆိုင်ရာ အထူးအကြံနှင့် ပေါင်းစပ်
+                let baseYantra = fortune.extraYantraForWeak || "";
+                let dayNote = fortune.extraDayNote || "";
+                let finalYantra = "";
+                if (baseYantra) finalYantra += baseYantra;
+                if (dayNote) finalYantra += "\n\n" + dayNote;
+                if (!finalYantra) {
+                    finalYantra = "🔔 အထွေထွေကုသိုလ် - အိမ်တွင်း၌ ပဋ္ဌာန်းတရားရွတ်ဆိုခြင်း၊ သပိတ်လှူခြင်း၊ အိမ်ရှေ့မီးထွန်းခြင်းတို့ဖြင့် အိုးအိမ်ကံထူးမည်။";
+                }
+                yantraTextSpan.innerText = finalYantra;
+            } else {
+                yantraContainer.style.display = "none";
+            }
+
+            // အိမ်ဆောက်လုပ်သူများအတွက် ထပ်ဆောင်း universal အကြံပြု (အုတ်ဟောင်းသုံးရန်)
+            if (fortune.isWeakFortune) {
+                let existingText = fortuneDescSpan.innerText;
+                fortuneDescSpan.innerText = existingText + `\n\n🪨 အိုးအိမ်အသစ်ဆောက်လျှင် သတိပြုရန် - အုတ်ဟောင်း၊ သစ်ဟောင်းတို့ကို ရောနှောအသုံးပြုပါ။ အိမ်ဦးတွင် သင်္ကန်းစင်၊ ရေစက်ချပုတီးစဉ်တည်ပါ။`;
+            } else {
+                // ကံကောင်းသူများတွင်လည်း လမ်းညွှန်တို့ပေါင်းထည့်နိုင်
+                fortuneDescSpan.innerText = fortune.mainText + `\n\n✨ အိမ်တွင်းသီလရှောင်ခြင်း၊ သံဃာ့ဆွမ်းကပ်လှူခြင်းဖြင့် အိုးအိမ်စည်းစိမ်တိုးတက်။`;
+            }
+        }
+
+        // event binding
+        const btn = document.getElementById('checkFortuneBtn');
+        btn.addEventListener('click', computeFortune);
+        
+        // optional: enter key
+        yearInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                computeFortune();
+            }
+        });
+    })();
+</script>
+</body>
+</html>
